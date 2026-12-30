@@ -1,0 +1,20 @@
+{
+  "title":"Nhật · Một dòng thôi",
+  "scene":"apartment","fps":30,"camera":"work","cast":{"nhat":"nhat"},
+  "shots":[
+    {"seconds":2.8,"camera":"follow","actors":{"nhat":{"action":"walk_coffee","at":[-2.95,0,-1.14],"to":[0,0,0]}},"caption":"17:58. Hôm nay về sớm."},
+    {"seconds":2.5,"camera":"close","actors":{"nhat":"sip_coffee"},"caption":"Mọi thứ đều chạy ngon."},
+    {"seconds":2.7,"actors":{"nhat":{"action":"typing_code","gesture":"adjust_glasses"}},"notice":"SẾP    ·    17:59\nSửa giúp anh một dòng thôi."},
+    {"seconds":2.35,"camera":"portrait","actors":{"nhat":{"action":"tiny_victory","setup":"desk"}},"caption":"“Dạ, hai phút anh.”"},
+    {"seconds":1.95,"camera":"hands","actors":{"nhat":"speed_type"}},
+    {"seconds":2.45,"actors":{"nhat":"hit_enter"},"caption":"Một dòng."},
+    {"seconds":2.55,"camera":"close","actors":{"nhat":"build_failed"},"notice":"KIỂM THỬ    ·    18:01\n127 lỗi mới"},
+    {"seconds":2.5,"actors":{"nhat":"debug"},"caption":"Khoan. Đọc lại đã."},
+    {"seconds":2.3,"camera":"portrait","actors":{"nhat":{"setup":"desk","action":"slow_blink"}},"caption":"Vẫn 127."},
+    {"seconds":2.65,"actors":{"nhat":{"action":"typing_code","reaction":"boss_appears","reactAt":0.23}},"notice":"SẾP    ·    21:46\nEm vẫn còn ở công ty à?"},
+    {"seconds":2.9,"camera":"close","actors":{"nhat":{"action":"facepalm","setup":"desk"}}},
+    {"seconds":2.6,"actors":{"nhat":"close_laptop"},"caption":"Thôi. Mai sửa tiếp."},
+    {"seconds":2.45,"camera":"portrait","actors":{"nhat":{"action":"camera_look","setup":"chair"}},"notice":"SẾP    ·    21:47\nÀ, anh nhầm nhánh."},
+    {"seconds":2.6,"transition":"match","camera":"portrait","actors":{"nhat":{"action":"forced_grin","setup":"chair"}},"caption":"“Dạ. Em cũng nhầm nghề.”"}
+  ]
+}

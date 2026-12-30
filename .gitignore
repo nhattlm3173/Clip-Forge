@@ -1,0 +1,10 @@
+node_modules/
+.frames/
+.frames-*/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+/audio/music-*.wav
+/audio/*.dat

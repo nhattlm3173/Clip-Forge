@@ -1,0 +1,47 @@
+{
+  "title": "Nhật · Thử tạo hình",
+  "scene": "apartment",
+  "fps": 30,
+  "cast": {
+    "nhat": "nhat"
+  },
+  "audio": "audio/nhat-v2-thu.wav",
+  "shots": [
+    {
+      "seconds": 2.5,
+      "camera": "portrait",
+      "actors": {
+        "nhat": { "action": "camera_look", "reaction": "tiny_victory", "reactAt": 0.54 }
+      }
+    },
+    {
+      "seconds": 2.6,
+      "camera": "hands",
+      "actors": {
+        "nhat": { "action": "typing_code" }
+      }
+    },
+    {
+      "seconds": 2.8,
+      "camera": "close",
+      "actors": {
+        "nhat": { "action": "answer_call" }
+      }
+    },
+    {
+      "seconds": 2.7,
+      "camera": "follow",
+      "actors": {
+        "nhat": { "action": "walk_proud", "at": [-1.55, 0, -0.65], "to": [1.35, 0, 0] }
+      }
+    },
+    {
+      "seconds": 3,
+      "camera": "close",
+      "caption": "Sếp bảo vẫn năm triệu. Hai đứa tự chia.",
+      "actors": {
+        "nhat": { "action": "facepalm", "voice": "auto" }
+      }
+    }
+  ]
+}

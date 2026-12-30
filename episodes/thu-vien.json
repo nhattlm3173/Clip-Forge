@@ -1,0 +1,11 @@
+{
+  "title": "Gặp gỡ cả đội",
+  "cast": {"may":"robot","mun":"cat","mi":"panda","na":"bear","bong":"bunny","cam":"fox"},
+  "props": {"tau":"rocket","qua":"gift","hoa":"flower","tao":"apple","bongdo":"ball"},
+  "shots": [
+    {"seconds":3,"scene":"lab","caption":"Robot và Mèo chuẩn bị phóng tàu.","actors":{"may":"point","mun":"surprise"},"props":{"tau":{"at":[0,2.8,0.5],"to":[0,6,0.5],"scale":0.65}}},
+    {"seconds":3,"scene":"meadow","camera":"follow","focus":"mi","caption":"Gấu Trúc chạy đi tìm bạn.","actors":{"mi":{"at":[-2,0,0],"to":[2,0,0],"action":"run","yaw":58}},"props":{"hoa":{"at":[1,0,-1]}}},
+    {"seconds":3,"scene":"studio","caption":"Gấu và Thỏ mang quà tới.","actors":{"na":"dance","bong":"bow"},"props":{"qua":{"at":[0,0.46,0.5],"motion":"twirl"}}},
+    {"seconds":3,"scene":"meadow","camera":"pull","caption":"Cáo mời mọi người cùng chơi.","actors":{"cam":{"action":"wave","at":[-0.58,0,0]}},"props":{"bongdo":{"at":[0.76,0.51,0],"motion":"bounce"}}}
+  ]
+}

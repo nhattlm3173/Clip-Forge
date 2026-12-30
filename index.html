@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three.js Cartoon Studio</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #11182b; color: #fff; font-family: system-ui, sans-serif; }
+    #stage { position: relative; width: min(100vw, 540px); aspect-ratio: 9 / 16; margin: auto; overflow: hidden; background: #11182b; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #title { position: absolute; top: 5%; left: 7%; right: 7%; text-align: center; font-size: clamp(17px, 4vw, 24px); font-weight: 800; color: #ffe9a5; letter-spacing: .04em; text-shadow: 0 3px 12px #10152c; }
+    #caption { position: absolute; bottom: 14%; left: 9%; right: 9%; text-align: center; font-size: clamp(20px, 5vw, 29px); line-height: 1.24; font-weight: 800; text-shadow: 0 3px 9px #090d1e, 0 3px 20px #090d1e; }
+    #controls { max-width: 540px; margin: 15px auto; padding: 0 15px; display: flex; align-items: center; gap: 12px; }
+    button { border: 0; border-radius: 10px; background: #ffd46c; color: #211928; padding: 9px 15px; font-weight: 700; cursor: pointer; }
+    input { flex: 1; }
+    @media (max-width: 540px) { #controls { margin-top: 6px; } }
+    body:not(.exporting) #stage { width: min(100vw, 540px, calc((100dvh - 72px) * 9 / 16)); container-type: inline-size; }
+    body:not(.exporting) #title { font-size: 4cqw; }
+    body:not(.exporting) #caption { font-size: 5cqw; }
+    .exporting #controls { display: none; }
+    .exporting nav { display:none; }
+    nav { display:flex; align-items:center; gap:14px; max-width:540px; margin:auto; height:48px; padding:0 14px; font-size:13px; font-weight:600; color:#9ee6d9; }
+    select { min-width:0; flex:1; color:white; background:#21304b; border:1px solid #394665; border-radius:8px; padding:6px; }
+    input { min-width:0; accent-color:#ffcd63; }
+    body:not(.exporting) #stage { width:min(100vw,540px,calc((100dvh - 120px) * 9 / 16)); }
+    #stage.story { container-type:inline-size; }
+    #stage.story #caption { left:7%; right:7%; bottom:16%; font-size:5.35cqw; text-wrap:balance; color:white; -webkit-text-stroke:1.1cqw #221b40; paint-order:stroke fill; text-shadow:0 .7cqw .85cqw #120c30aa; }
+    #stage.story #title { top:9%; font-size:6.6cqw; letter-spacing:-.035em; color:#ffe78e; text-wrap:balance; -webkit-text-stroke:1.15cqw #332052; paint-order:stroke fill; }
+    #stage p { padding:24px; color:#ffcd9a; overflow-wrap:anywhere; }
+    #stage.story.dev #title {font:800 5.4cqw/1.12 system-ui;color:#fff8e8;top:9%; -webkit-text-stroke:0;letter-spacing:-.035em;text-shadow:0 .28cqw 2cqw #171222;}
+    #stage.story.dev #caption {bottom:13%;font-size:5.1cqw;line-height:1.24;letter-spacing:-.024em;-webkit-text-stroke:.84cqw #13151f;}
+    #notice{position:absolute;left:7%;right:7%;top:7%;background:#171923ee;color:#fff;padding:3cqw 4cqw;border-radius:3.4cqw;line-height:1.3;font-size:4.7cqw;font-weight:650;box-shadow:0 2cqw 5cqw #16142233;white-space:pre-wrap}
+    #notice strong{display:block;color:#9ef4ca;font-size:2.75cqw;letter-spacing:.08em;margin-bottom:.85cqw}
+  </style>
+</head>
+<body>
+  <nav><label for="episodes">Tập phim</label><select id="episodes"></select><span id="scene"></span><a href="./library.html" style="color:inherit">Động tác ↗</a></nav>
+  <div id="stage">
+    <div id="title">THREE.JS CARTOON STUDIO</div>
+    <div id="caption"></div>
+  </div>
+  <div id="controls"><button id="play">Tạm dừng</button><input aria-label="Thời gian" id="seek" type="range" min="0" max="12" value="0" step="0.01"><span id="time">0:00</span></div>
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

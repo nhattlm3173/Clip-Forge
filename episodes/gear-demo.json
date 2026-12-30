@@ -1,0 +1,17 @@
+{
+  "title": "BỘ MÁY BÁNH RĂNG",
+  "duration": 13,
+  "fps": 24,
+  "audio": "",
+  "shots": [
+    {"from": 0, "to": 3, "caption": "Vì sao hai bánh răng quay ngược chiều?", "camera": {"x": 0, "y": 1.65, "zoom": 0.85}, "highlight": false},
+    {"from": 3, "to": 6.5, "caption": "Hãy nhìn chỗ các răng chạm nhau.", "camera": {"x": 0.42, "y": 1.55, "zoom": 1.5}, "highlight": true},
+    {"from": 6.5, "to": 10, "caption": "Răng này đẩy răng kia theo chiều đối diện.", "camera": {"x": 0.42, "y": 1.55, "zoom": 2.05}, "highlight": true},
+    {"from": 10, "to": 13, "caption": "Cứ thế, chuyển động truyền qua cả bộ máy!", "camera": {"x": 0, "y": 1.65, "zoom": 0.85}, "highlight": false}
+  ],
+  "tracks": {
+    "gearSpeed": [[0, 0], [1, 0.7], [3, 1.8], [12, 1.8], [13, 0.8]],
+    "robotArm": [[0, -0.1], [1, -0.1], [2.2, -1.1], [4, -1.1], [5, -0.2], [10, -0.2], [11.5, -1.1], [13, -1.1]],
+    "rigTurn": [[0, -0.06], [3, 0], [10, 0], [13, -0.06]]
+  }
+}

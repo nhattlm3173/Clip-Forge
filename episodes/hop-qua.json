@@ -1,0 +1,25 @@
+{
+  "title":"Hộp quà biết chạy",
+  "scene":"meadow","camera":"auto",
+  "cast":{"cam":"fox","bong":{"type":"bunny","scale":0.88}},
+  "props":{"qua":{"type":"gift","scale":0.72}},
+  "shots":[
+    {"seconds":2.5,"caption":"Cáo nghe tiếng lộp bộp sau lưng.","effect":"leaves",
+     "actors":{"cam":{"action":["listen","look_around"],"at":[0.6,0,0]}},
+     "props":{"qua":{"at":[-1.13,0.34,0.25],"motion":"wobble"}}},
+    {"seconds":1.5,"caption":"“Nó đang đuổi theo mình!”","camera":"impact",
+     "actors":{"cam":["surprise","panic"]}},
+    {"seconds":2.5,"caption":"Cáo chạy. Hộp quà cũng chạy!","camera":"chase",
+     "actors":{"cam":{"action":"run_scared","at":[-2,0,0],"to":[2,0,0]}},
+     "props":{"qua":{"at":[-3.4,0.35,0.2],"to":[0.6,0.35,0.2],"motion":"bounce","speed":1.6,"sync":"cam"}}},
+    {"seconds":2,"caption":"“Đợi tớ với!”","transition":"match",
+     "actors":{"cam":{"action":["slide","listen"],"yaw":-20},"bong":{"action":"skip","at":[-1.5,0,0],"to":[-0.42,0,0],"yaw":30}},
+     "props":{"qua":{"motion":"still"}}},
+    {"seconds":2.5,"caption":"“Tớ lỡ gắn lò xo vào quà rồi.”","camera":"orbit","effect":"sparkles",
+     "actors":{"bong":{"action":"talk","gesture":"carry","mood":"shy"}},
+     "props":{"qua":{"heldBy":"bong","scale":0.62}}},
+    {"seconds":2.5,"caption":"Chúc mừng sinh nhật Cáo!","transition":"flash","effect":"confetti",
+     "actors":{"bong":["clap","cheer"],"cam":["laugh","celebrate"]},
+     "props":{"qua":{"at":[0,0.36,0.5],"motion":"pop"}}}
+  ]
+}

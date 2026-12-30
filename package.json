@@ -1,0 +1,20 @@
+{
+  "name": "clip-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "render": "node render.mjs",
+    "board": "node render.mjs --board",
+    "check": "node tools.mjs check",
+    "new": "node tools.mjs new",
+    "catalog": "node tools.mjs catalog",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "@ffmpeg-installer/win32-x64": "^4.1.0"
+  }
+}

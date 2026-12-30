@@ -1,0 +1,15 @@
+{
+  "title":"Nhật · Dev quèn lương 5 củ",
+  "audio":"audio/1759.wav",
+  "scene":"apartment","fps":30,
+  "cast":{"nhat":"nhat"},
+  "shots":[
+    {"seconds":2.6,"camera":"follow","actors":{"nhat":{"action":"walk","at":[-3.24,0,-1.18],"to":[0,0,0]}},"caption":"Ngày lương về"},
+    {"seconds":2.4,"camera":"medium","actors":{"nhat":{"action":"check_phone","yaw":-12}},"notice":"NGÂN HÀNG    ·    17:59\n+5.000.000 ₫   Lương tháng này"},
+    {"seconds":1.75,"camera":"close","actors":{"nhat":{"action":"payday","yaw":-12}},"caption":"“Tối nay ăn gì sang sang nhỉ?”"},
+    {"seconds":1.85,"camera":"medium","actors":{"nhat":{"action":"double_take","yaw":-12}},"notice":"THANH TOÁN TỰ ĐỘNG    ·    18:00\n−3.200.000 ₫   Trọ, điện, nước"},
+    {"seconds":1.9,"camera":"close","actors":{"nhat":{"action":"side_eye","yaw":-12}},"notice":"THANH TOÁN TỰ ĐỘNG    ·    18:00\n−1.800.000 ₫   Nợ tiền ăn"},
+    {"seconds":3.2,"camera":"portrait","actors":{"nhat":"deadpan"},"notice":"SỐ DƯ KHẢ DỤNG    ·    18:00\n0 ₫"},
+    {"seconds":2.5,"camera":"portrait","transition":"match","actors":{"nhat":"fake_smile"},"caption":"Riêng hàm trừ tiền thì chưa bao giờ có bug."}
+  ]
+}
