@@ -1,0 +1,78 @@
+{
+  "title": "Nhật · AI nào duyệt trước?",
+  "scene": "apartment",
+  "fps": 30,
+  "audio": "audio/nhat-ai-cho-ai.wav",
+  "camera": "work",
+  "cast": { "nhat": "nhat" },
+  "shots": [
+    {
+      "seconds": 2.9,
+      "actors": { "nhat": { "action": "typing_code", "take": 2, "voice": [0,0,0,0,0.0,0.061,0.367,0.658,0.674,0.577,0.609,0.777,0.835,0.741,0.745,0.902,0.896,0.725,0.52,0.413,0.483,0.652,0.735,0.629,0.345,0.158,0.355,0.534,0.301,0.043,0.018,0.147,0.414,0.51,0.311,0.073,0.193,0.478,0.634,0.851,0.957,0.978,0.881,0.68,0.398,0.123,0.013,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.094,0.55,0.937,0.996,0.967,0.907,0.879,0.775,0.571,0.487,0.667,0.948,0.969,0.811,0.581,0.385,0.886,0.903,0.434,0.06,0.138,0.73,0.965,0.938,0.841,0.727,0.498,0.207,0.027,0.0,0.0,0,0,0] } },
+      "caption": "Cho hai AI duyệt chéo PR. Mình đi uống cà phê."
+    },
+    {
+      "seconds": 2.4,
+      "actors": { "nhat": { "action": "build_passed" } },
+      "notice": "KIỂM THỬ\n32/32 test đã qua."
+    },
+    {
+      "seconds": 3,
+      "camera": "close",
+      "actors": { "nhat": { "action": "sip_coffee" } },
+      "notice": "AI A\nCode ổn. Đợi AI B duyệt."
+    },
+    {
+      "seconds": 2.8,
+      "actors": { "nhat": { "action": "wait_loading" } },
+      "notice": "AI B\nCode ổn. Đợi AI A duyệt."
+    },
+    {
+      "seconds": 1.8,
+      "camera": "portrait",
+      "actors": { "nhat": { "action": "read_twice", "setup": "desk" } }
+    },
+    {
+      "seconds": 2.65,
+      "actors": { "nhat": { "action": "tab_switch", "take": 3 } },
+      "notice": "AI A  ·  17:58\nĐã nhắc AI B lần thứ 12."
+    },
+    {
+      "seconds": 2.65,
+      "transition": "match",
+      "actors": { "nhat": { "action": "wait_loading", "take": 5 } },
+      "notice": "AI B  ·  17:59\nĐã nhờ AI A nhắc lại."
+    },
+    {
+      "seconds": 2.5,
+      "camera": "close",
+      "actors": { "nhat": { "action": "rub_temple", "voice": [0,0,0,0,0,0,0,0.0,0.126,0.68,0.956,0.995,0.984,0.966,0.843,0.521,0.255,0.037,0.0,0.165,0.841,0.996,0.862,0.321,0.373,0.784,0.941,0.788,0.585,0.44,0.469,0.734,0.771,0.658,0.707,0.849,0.883,0.721,0.523,0.409,0.176,0.023,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] } },
+      "caption": "Thôi. Tự bấm cho nhanh."
+    },
+    {
+      "seconds": 1.5,
+      "camera": "hands",
+      "actors": { "nhat": { "action": "click_retry", "speed": 0.8 } },
+      "notice": "NHẬT\nĐang gửi phê duyệt…"
+    },
+    {
+      "seconds": 3.3,
+      "camera": "portrait",
+      "actors": { "nhat": { "action": "smile_fades", "setup": "desk" } },
+      "notice": "HỆ THỐNG\nBạn không thể tự duyệt PR của mình."
+    },
+    {
+      "seconds": 1.2,
+      "camera": "portrait",
+      "transition": "match",
+      "actors": { "nhat": { "action": "camera_look", "setup": "desk" } }
+    },
+    {
+      "seconds": 3.4,
+      "camera": "portrait",
+      "transition": "match",
+      "actors": { "nhat": { "action": "blank_stare", "setup": "desk", "take": 1, "voice": [0,0,0,0,0,0,0,0.095,0.556,0.938,1.0,0.955,0.689,0.276,0.035,0.0,0.0,0.0,0.0,0.0,0.031,0.242,0.628,0.705,0.517,0.533,0.909,0.887,0.652,0.609,0.606,0.736,0.899,0.954,0.89,0.771,0.651,0.695,0.607,0.354,0.398,0.578,0.677,0.659,0.579,0.769,0.965,0.892,0.425,0.091,0.23,0.577,0.905,0.978,0.888,0.69,0.402,0.122,0.013,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] } },
+      "caption": "“Ủa, có dòng nào là em viết đâu?”"
+    }
+  ]
+}

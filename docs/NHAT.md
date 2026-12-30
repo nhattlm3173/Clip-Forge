@@ -64,7 +64,35 @@ Tổng toàn dự án là 251 action, gồm 69 động tác từ trước. Các 
 - **Bàn và ghế** dùng `work` để thấy cả người và bàn, `hands` để quay bàn phím, `portrait` cho câu chốt và `seated` cho toàn thân ngồi. Nhóm desk tự chọn `setup: "desk"`. Nhóm chair dùng `"chair"`. Với phản ứng đơn lẻ, đặt setup tương ứng để giữ đồ đạc trong cảnh mới. Tách cảnh di chuyển ra riêng.
 - **Di chuyển** ví dụ `{"action":"walk_tired","at":[-2.8,0,-1],"to":[0,0,0]}` trong 3 giây. Bỏ yaw để mặt hướng theo đường đi. Đổi thời lượng hoặc quãng đường để chỉnh tốc độ đi. Nối các động tác tương thích bằng `["answer_call","call_listen","hang_up"]` trong 7–9 giây.
 - **Biến thể** dùng số nguyên `take` từ 0 đến 99 để đổi pha thở, chớp mắt và nhịp lặp như gõ phím. Dùng `speed` cho nhịp lặp, `intensity` cho biên độ biểu cảm và thân người. Động tác tiếp xúc có vị trí đích riêng. Thử mỗi thông số quanh 1 trước.
-- **Lời thoại** nếu đã có bản ghi thoại khớp với toàn tập, khai báo `"audio":"audio/nhat-di-hop.wav"` ở cấp tập. Thêm `"voice":"auto"` vào nhân vật đang nói ở từng cảnh. Engine lấy biên độ kênh đầu của âm thanh theo thời gian. Nhạc nền hoặc tiếng động cũng làm miệng mở, nên ưu tiên bản thoại sạch. Đây là ước lượng độ mở miệng, chưa phân tích âm vị. Có thể đặt `"voice":[0,0.6,0.15,0.75,0]` để điều khiển bằng tay theo các mốc cách đều trong cảnh. Trang xem thử chỉ hiển thị hình, MP4 mới có âm thanh.
+- **Lời thoại** đặt mốc theo thời lượng các cảnh rồi làm theo [quy trình lồng tiếng](#lồng-tiếng-với-vieneu-tts).
+
+## Lồng tiếng với VieNeu-TTS
+
+Từ kịch bản, ghi người nói, câu đọc và thời điểm bắt đầu cho từng lượt thoại. `caption` và `notice` hiển thị chữ. Để nghe được thông báo, tạo thêm một đoạn thoại cho mỗi lượt AI hoặc hệ thống xuất hiện.
+
+1. Tạo từng câu thành một tệp WAV riêng và dùng cùng một giọng cho mỗi vai xuyên suốt tập. Nhật dùng Hải Đăng, AI A dùng Mai Anh, AI B dùng Thiện Minh và hệ thống dùng Phạm Tuyên trong tập mẫu. [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) · [AI nào duyệt trước?](../episodes/nhat-ai-cho-ai.json)
+2. Cộng `seconds` của các cảnh trước để xác định mốc bắt đầu cảnh hiện tại. Đặt mỗi câu vào cảnh có phụ đề hoặc thông báo tương ứng. Chừa một nhịp ngắn sau tiếng báo và để câu nói kết thúc trước khi cắt cảnh. Giữ khoảng im lặng nếu câu chốt cần một nhịp nhìn hoặc phản ứng.
+3. Trộn các câu thoại và hiệu ứng vào một WAV dài bằng tập, chẳng hạn PCM mono 48 kHz. Lưu vào `audio/` và khai báo đường dẫn ở cấp tập, ví dụ `"audio":"audio/nhat-ai-cho-ai.wav"`. Kiểm tra âm lượng, câu bị cắt và mốc phát trước khi xuất.
+
+Ví dụ tạo hai đoạn thoại. Có thể viết từ viết tắt theo cách muốn giọng đọc phát âm, đồng thời giữ chữ gốc trong phụ đề hoặc thông báo.
+
+```python
+from vieneu import Vieneu
+
+tts = Vieneu(mode="v3turbo", backend="onnx")
+tts.save(tts.infer("Thôi. Tự bấm cho nhanh.", voice="Hải Đăng"), "nhat.wav")
+tts.save(tts.infer("Code ổn. Đợi ây ai bê duyệt.", voice="Mai Anh"), "ai-a.wav")
+tts.close()
+```
+
+### Khẩu hình
+
+- Với WAV thoại sạch của nhân vật, đặt `"voice":"auto"` trong `actors.nhat` ở các cảnh Nhật nói. Engine lấy biên độ kênh đầu của WAV trong khoảng thời gian của cảnh.
+- Với WAV đã trộn lời thoại, giọng ngoài khung hoặc hiệu ứng, dùng `"voice":[0,0.6,0.15,0.75,0]` ở các cảnh Nhật nói. Các giá trị từ 0 đến 1 chia đều theo thời lượng cảnh. Lấy biên độ từ bản thoại riêng của Nhật và điền 0 vào các đoạn nghỉ. Khi AI hoặc hệ thống nói, để cảnh đó không có kênh `voice` cho Nhật.
+
+Khẩu hình bám độ mở miệng theo âm lượng từng đoạn thoại. Trang xem thử hiển thị hình. MP4 xuất ra sẽ có cả hình và tiếng.
+
+Tập mẫu dài 30,1 giây. Ba lượt thoại của Nhật bắt đầu ở 0,14 s, 18,42 s và 26,92 s. Khoảng 25,50–26,70 s yên lặng trước câu chốt. [Kịch bản và khẩu hình](../episodes/nhat-ai-cho-ai.json) · [WAV đã trộn](../audio/nhat-ai-cho-ai.wav)
 
 ## Kiểm tra và xuất
 
